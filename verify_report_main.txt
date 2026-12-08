@@ -1,0 +1,32 @@
+[ 1][PASS] 发验证码：接口响应不携带验证码
+      响应: {"code": 1, "msg": "验证码已发送（演示环境请查看后端控制台）", "data": null}
+
+[ 2][PASS] 验证码由 SecureRandom 随机生成且打印在后端控制台
+      第一次日志验证码: 260281，第二次日志验证码: 078034，两者不同 -> 随机
+
+[ 3][PASS] 错误验证码登录被拒绝
+      响应: {"code": 0, "msg": "验证码不正确或已过期", "data": null}
+
+[ 4][PASS] 控制台日志中的随机验证码登录成功（并自动注册）
+      响应: {"code": 1, "msg": "欢迎新用户，已自动注册", "data": {"token": "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6NCwidHlwZSI6InVzZXIiLCJpYXQiOjE3OTYxMTk0NjAsImV4cCI6MTc5NjcyNDI2MH0.icjSw5pSRqB6tuofI-Blhlpv5zMfTk5IGxpQmV3E56s", "id": 4, "phone": "13796119459", "name": "食光用户9459", "isNewUser": true}}
+
+[ 5][PASS] 同一验证码第二次使用被拒绝（一次性）
+      响应: {"code": 0, "msg": "验证码不正确或已过期", "data": null}
+
+[ 6][PASS] 新建测试账号 locktest9459
+      响应: {"code": 1, "msg": "账号创建成功", "data": null}
+
+[ 7][PASS] 失败 2 次（未达阈值）后再用正确密码登录仍成功
+      响应: {"code": 1, "msg": "登录成功", "data": {"token": "eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6ZSB5a6a5rWL6K-VIiwiaWQiOjksInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoibG9ja3Rlc3Q5NDU5IiwiaWF0IjoxNzk2MTE5NDYwLCJleHAiOjE3OTY3MjQyNjB9.tB48L7xoh27AMEZQ4ky5NTj-ww4krgSXVKM9xLPh-Ko", "id": 9, "username": "locktest9459", "name": "锁定测试", "role": "EMPLOYEE"}}
+
+[ 8][PASS] 登录成功后失败次数自动清零（历史失败不影响后续）
+      响应: {"code": 1, "msg": "登录成功", "data": {"token": "eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6ZSB5a6a5rWL6K-VIiwiaWQiOjksInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoibG9ja3Rlc3Q5NDU5IiwiaWF0IjoxNzk2MTE5NDYxLCJleHAiOjE3OTY3MjQyNjF9.e2P5c8YzpUarDS38iUTUH5Gtvr8I0Os-ofljlUUDqQw", "id": 9, "username": "locktest9459", "name": "锁定测试", "role": "EMPLOYEE"}}
+
+[ 9][PASS] 同一账号连续失败 5 次（第 5 次后触发锁定）
+      第5次失败响应: {"code": 0, "msg": "账号或密码错误", "data": null}
+
+[10][PASS] 锁定期内即使密码正确也无法登录
+      响应: {"code": 0, "msg": "失败次数过多，账号已锁定，请约 5 分钟后再试", "data": null}
+
+[11][PASS] 锁定期内其他账号（admin）不受影响
+      响应: {"code": 1, "msg": "登录成功", "data": {"token": "eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3OTYxMTk0NjEsImV4cCI6MTc5NjcyNDI2MX0.PrKhUijyGH_NvfX0nNNJJAo4nGIn4hOAbBkmG25kV4g", "id": 1, "username": "admin", "name": "超级管理员", "role": "ADMIN"}}

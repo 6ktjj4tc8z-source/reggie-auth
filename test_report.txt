@@ -1,0 +1,84 @@
+[ 1] 管理端登录-密码正确
+     期望: code=1, 返回 token
+     实际: HTTP 200 | code=1 msg=登录成功
+     {"code":1,"msg":"登录成功","data":{"token":"eyJhbGciOiJIUzI1NiJ9.eyJuYW1lIjoi6LaF57qn566h55CG5ZGYIiwiaWQiOjEsInR5cGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQi...
+
+[ 2] 管理端登录-密码错误
+     期望: code=0, msg=账号或密码错误
+     实际: HTTP 200 | code=0 msg=账号或密码错误
+     {"code":0,"msg":"账号或密码错误","data":null}
+
+[ 3] 管理端登录-账号不存在
+     期望: code=0, msg=账号或密码错误(与第2条相同)
+     实际: HTTP 200 | code=0 msg=账号或密码错误
+     {"code":0,"msg":"账号或密码错误","data":null}
+
+[ 4] 管理端登录-账号停用
+     期望: code=0, msg=该账号已被禁用
+     实际: HTTP 200 | code=0 msg=该账号已被禁用，请联系管理员
+     {"code":0,"msg":"该账号已被禁用，请联系管理员","data":null}
+
+[ 5] 查当前登录人-带令牌
+     期望: code=1, 返回 admin 信息
+     实际: HTTP 200 | code=1 msg=操作成功
+     {"code":1,"msg":"操作成功","data":{"role":"ADMIN","phone":"13800000000","name":"超级管理员","id":1,"username":"admin"}}
+
+[ 6] 查当前登录人-不带令牌
+     期望: code=401, msg=登录已失效(HTTP仍200)
+     实际: HTTP 200 | code=401 msg=登录已失效，请重新登录
+     {"code":401,"msg":"登录已失效，请重新登录","data":null}
+
+[ 7] 查当前登录人-用户令牌冒充
+     期望: code=401 (双密钥隔离)
+     实际: HTTP 200 | code=401 msg=登录已失效，请重新登录
+     {"code":401,"msg":"登录已失效，请重新登录","data":null}
+
+[ 8] 新增管理端账号
+     期望: code=1, 创建成功
+     实际: HTTP 200 | code=1 msg=账号创建成功
+     {"code":1,"msg":"账号创建成功","data":null}
+
+[ 9] 重复新增同名账号
+     期望: code=0, msg=账号已存在
+     实际: HTTP 200 | code=0 msg=账号已存在，请更换
+     {"code":0,"msg":"账号已存在，请更换","data":null}
+
+[10] 修改密码-原密码错误
+     期望: code=0, msg=原密码不正确
+     实际: HTTP 200 | code=0 msg=原密码不正确
+     {"code":0,"msg":"原密码不正确","data":null}
+
+[11] 用户端发验证码
+     期望: code=1, 演示环境返回 123456
+     实际: HTTP 200 | code=1 msg=验证码已发送（演示环境固定为 123456）
+     {"code":1,"msg":"验证码已发送（演示环境固定为 123456）","data":{"code":"123456"}}
+
+[12] 发验证码-手机号格式错误
+     期望: code=0, msg=手机号格式不正确
+     实际: HTTP 200 | code=0 msg=手机号格式不正确
+     {"code":0,"msg":"手机号格式不正确","data":null}
+
+[13] 用户端登录-首次(自动注册)
+     期望: code=1, isNewUser=true
+     实际: HTTP 200 | code=1 msg=欢迎新用户，已自动注册
+     {"code":1,"msg":"欢迎新用户，已自动注册","data":{"token":"eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MiwidHlwZSI6InVzZXIiLCJpYXQiOjE3OTYwOTIzNDQsImV4cCI6MTc5NjY5NzE0NH0.GgD8b_Q4UTVSq...
+
+[14] 用户端登录-第二次
+     期望: code=1, isNewUser=false
+     实际: HTTP 200 | code=1 msg=登录成功
+     {"code":1,"msg":"登录成功","data":{"token":"eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MiwidHlwZSI6InVzZXIiLCJpYXQiOjE3OTYwOTIzNDQsImV4cCI6MTc5NjY5NzE0NH0.GgD8b_Q4UTVSqTjh9DEv...
+
+[15] 用户端登录-验证码错误
+     期望: code=0, msg=验证码不正确
+     实际: HTTP 200 | code=0 msg=验证码不正确
+     {"code":0,"msg":"验证码不正确","data":null}
+
+[16] 查当前用户-带用户令牌
+     期望: code=1, 返回手机号和昵称
+     实际: HTTP 200 | code=1 msg=操作成功
+     {"code":1,"msg":"操作成功","data":{"id":2,"phone":"13996092343","name":"食光用户2343","avatar":null,"createTime":"2026-12-01 10:32:24"}}
+
+[17] 查当前用户-管理端令牌冒充
+     期望: code=401 (双密钥隔离)
+     实际: HTTP 200 | code=401 msg=登录已失效，请重新登录
+     {"code":401,"msg":"登录已失效，请重新登录","data":null}
