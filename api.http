@@ -180,3 +180,32 @@ token: {{userToken}}
 # 期望：code=401
 GET {{host}}/user/info
 token: {{adminToken}}
+
+
+### 18. 查账号列表 —— 不传条件（全查）
+# 期望：code=200，data 是全部账号数组，每条记录的 password 都为 null
+GET {{host}}/admin/employees
+token: {{adminToken}}
+
+
+### 19. 按姓名模糊查询
+# 期望：code=200，data 只包含姓名含「王」的账号
+GET {{host}}/admin/employees?name=王
+token: {{adminToken}}
+
+
+### 20. 按状态精确查询
+# 期望：code=200，data 只包含 status=0（已停用）的账号
+GET {{host}}/admin/employees?status=0
+token: {{adminToken}}
+
+
+### 21. 姓名 + 状态组合查询
+# 期望：code=200，data 只包含姓名含「张」且 status=1 的账号
+GET {{host}}/admin/employees?name=张&status=1
+token: {{adminToken}}
+
+
+### 22. 查账号列表 —— 不带令牌
+# 期望：code=401（拦截器统一处理）
+GET {{host}}/admin/employees

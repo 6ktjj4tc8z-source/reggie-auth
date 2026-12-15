@@ -17,6 +17,24 @@
     </select>
 
     <!--
+      列表查询：name 用 like 做模糊匹配，status 用 = 精确匹配。
+      <where> 会自动去掉开头多余的 and；两个 <if> 都不成立时，
+      where 整段被移除，SQL 变成 select * from employee order by id，即「全查」。
+    -->
+    <select id="list" resultType="com.shiguang.takeout.entity.Employee">
+        select * from employee
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        order by id
+    </select>
+
+    <!--
       新增账号。
       useGeneratedKeys="true" keyProperty="id"：插入后把自增主键回填到 employee.id，
       这样 service 里紧接着就能拿到新账号的 id。

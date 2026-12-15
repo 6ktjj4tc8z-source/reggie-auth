@@ -12,6 +12,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.List;
+
 /**
  * 管理端账号业务：登录、新增账号、改密码
  */
@@ -86,6 +88,23 @@ public class EmployeeService {
             e.setPassword(null);
         }
         return e;
+    }
+
+    /**
+     * 按 name / status 查账号列表。
+     * 和 getById 一样，返回前必须逐条抹掉密码哈希，否则列表接口会把所有人的密码哈希泄露出去。
+     * name 为 null 或空串时由 XML 的 <if> 忽略；status 为 null 时同样忽略。
+     */
+    public List<Employee> list(String name, Integer status) {
+        List<Employee> employees = employeeMapper.list(name, status);
+        if (employees != null) {
+            for (Employee e : employees) {
+                if (e != null) {
+                    e.setPassword(null);
+                }
+            }
+        }
+        return employees;
     }
 
     /**

@@ -4,10 +4,9 @@ import com.shiguang.takeout.common.Result;
 import com.shiguang.takeout.entity.Employee;
 import com.shiguang.takeout.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 管理端账号创建接口
@@ -43,4 +42,45 @@ public class EmployeeController {
         employeeService.save(employee);
         return Result.success("账号创建成功", null);
     }
+    /**
+     * 按编号查账号：GET /admin/employee/{id}
+     *
+     * 对应课堂练习的 5 处填空：
+     *   ① 类上的 @RestController（本类头部已有）
+     *   ② 方法上的 @GetMapping("/employee/{id}")
+     *   ③ 参数上的 @PathVariable
+     *   ④ 返回 Result.success(employeeService.getById(id))
+     *   ⑤ XML 中 where id = #{id}（EmployeeMapper.xml 已有）
+     *
+     * 验收：
+     *   /admin/employee/3   → code=200，data 里是 wangwu
+     *   /admin/employee/999 → code=200，data=null（不是 500）
+     *   不带 token          → code=401（拦截器统一处理）
+     */
+    @GetMapping("/employee/{id}")
+    public Result<Employee> getById(@PathVariable Long id) {
+        return Result.success(employeeService.getById(id));
+    }
+
+    /**
+     * 按条件查账号列表：GET /admin/employees?name=&status=
+     *
+     * 两个参数都是可选的（required = false）：
+     *   - name：按姓名模糊查询，支持中文/英文片段
+     *   - status：按账号状态精确查询，1 启用 / 0 停用
+     *   - 都不传：查出全部账号（对应课堂上的「既要能按条件筛，也要能全查」）
+     *
+     * 验收示例：
+     *   /admin/employees                  → 全部账号
+     *   /admin/employees?name=王           → 姓名含「王」的账号
+     *   /admin/employees?status=0          → 已停用的账号
+     *   /admin/employees?name=张&status=1  → 姓名含「张」且启用的账号
+     *   不带 token                         → code=401（拦截器统一处理）
+     */
+    @GetMapping("/employees")
+    public Result<List<Employee>> list(@RequestParam(required = false) String name,
+                                       @RequestParam(required = false) Integer status) {
+        return Result.success(employeeService.list(name, status));
+    }
+
 }

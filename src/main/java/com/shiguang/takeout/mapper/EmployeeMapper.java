@@ -3,6 +3,8 @@ package com.shiguang.takeout.mapper;
 import com.shiguang.takeout.entity.Employee;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * 员工账号数据访问
  *
@@ -19,6 +21,13 @@ public interface EmployeeMapper {
 
     /** 按 id 查（拿到令牌后查当前登录人信息） */
     Employee getById(@Param("id") Long id);
+
+    /**
+     * 按条件查账号列表：name 模糊匹配、status 精确匹配。
+     * 两个参数都可为 null，此时 SQL 中的 <where> 会被移除，返回全部账号。
+     * 多个参数必须用 @Param 指定名字，XML 里才能用 #{name} / #{status}。
+     */
+    List<Employee> list(@Param("name") String name, @Param("status") Integer status);
 
     /** 新增账号，注册时把 BCrypt 哈希写进去 */
     int insert(Employee employee);
