@@ -209,3 +209,28 @@ token: {{adminToken}}
 ### 22. 查账号列表 —— 不带令牌
 # 期望：code=401（拦截器统一处理）
 GET {{host}}/admin/employees
+
+
+### 23. 批量停用账号 —— 传 id 数组
+# 期望：code=200，msg=批量停用成功，data 为实际停用条数
+# 注意：别把当前登录管理员自己停用了，否则令牌对应账号会失效
+PUT {{host}}/admin/employees/disable
+token: {{adminToken}}
+Content-Type: application/json
+
+[3, 4]
+
+
+### 24. 批量停用 —— 空数组
+# 期望：code=4001，msg=请选择要停用的账号
+PUT {{host}}/admin/employees/disable
+token: {{adminToken}}
+Content-Type: application/json
+
+[]
+
+
+### 25. 停用后复查状态 —— 确认上面的账号已变 status=0
+# 期望：code=200，data 里能看到刚停用的账号 status=0
+GET {{host}}/admin/employees?status=0
+token: {{adminToken}}

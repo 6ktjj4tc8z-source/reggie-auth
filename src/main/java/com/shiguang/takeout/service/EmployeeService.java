@@ -108,6 +108,27 @@ public class EmployeeService {
     }
 
     /**
+     * 批量停用账号。
+     *
+     * 两步：
+     *   1. 防御性校验 —— 空数组直接拒绝，避免生成 where id in () 这种非法 SQL
+     *   2. 一次 update 搞定 —— SQL 用 MyBatis 的 <foreach> 展开成 in (?, ?, ?)，
+     *      比在 Java 里循环逐条 update 少很多次数据库往返
+     *
+     * 返回实际更新的行数，Controller 把它放进 data 里告诉前端停用了几个。
+     *
+     * 提示（课堂延展）：真实系统里还应排除「当前登录的管理员自己」，
+     * 防止管理员把自己停用后没人能再进来 —— 这里作为练习先不做，
+     * 实测时也会避开令牌对应的那个账号。
+     */
+    public int disableBatch(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            throw new BusinessException("请选择要停用的账号");
+        }
+        return employeeMapper.disableBatch(ids);
+    }
+
+    /**
      * 新增账号（管理端的「注册」）
      *
      * 三个关键动作：

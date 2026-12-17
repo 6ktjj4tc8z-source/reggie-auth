@@ -29,6 +29,13 @@ public interface EmployeeMapper {
      */
     List<Employee> list(@Param("name") String name, @Param("status") Integer status);
 
+    /**
+     * 批量停用：把 ids 里所有账号的 status 置为 0。
+     * 单个 List 参数用 @Param("ids") 命名，XML 里 <foreach collection="ids"> 才能引用到。
+     * 返回实际更新的行数。
+     */
+    int disableBatch(@Param("ids") List<Long> ids);
+
     /** 新增账号，注册时把 BCrypt 哈希写进去 */
     int insert(Employee employee);
 

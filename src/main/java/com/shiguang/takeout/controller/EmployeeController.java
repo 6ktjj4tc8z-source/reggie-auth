@@ -83,4 +83,25 @@ public class EmployeeController {
         return Result.success(employeeService.list(name, status));
     }
 
+    /**
+     * 批量停用账号：PUT /admin/employees/disable
+     *
+     * 请求体是一个 id 数组，一次把多个账号的 status 置为 0（停用）：
+     *   [3, 4, 5]
+     *
+     * 三个教学要点：
+     *   ① 用 @PutMapping 表示「修改资源状态」，而不是新增（POST）或查询（GET）
+     *   ② 用 @RequestBody 接收 JSON 数组，Spring 自动反序列化成 List<Long>
+     *   ③ 返回值用 data 携带「实际停用条数」，前端可据此提示用户
+     *
+     * 验收示例：
+     *   PUT /admin/employees/disable   body=[3,4]  → code=200，data=2
+     *   空数组 []                                  → code=4001「请选择要停用的账号」
+     *   不带 token                                 → code=401（拦截器统一处理）
+     */
+    @PutMapping("/employees/disable")
+    public Result<Integer> disable(@RequestBody List<Long> ids) {
+        return Result.success("批量停用成功", employeeService.disableBatch(ids));
+    }
+
 }
